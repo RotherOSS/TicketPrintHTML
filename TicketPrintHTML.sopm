@@ -2,7 +2,7 @@
 <otobo_package version="0.1">
     <Name>TicketPrintHTML</Name>
     <Version>0.0.0</Version>
-    <Framework>11.0.x</Framework>
+    <Framework>11.0.19</Framework>
     <Vendor>Rother OSS GmbH</Vendor>
     <URL>https://otobo.io/</URL>
     <License>GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007</License>

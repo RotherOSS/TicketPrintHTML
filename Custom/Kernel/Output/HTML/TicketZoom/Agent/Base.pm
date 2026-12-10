@@ -4,7 +4,7 @@
 # Copyright (C) 2001-2020 OTRS AG, https://otrs.com/
 # Copyright (C) 2019-2026 Rother OSS GmbH, https://otobo.io/
 # --
-# $origin: otobo - 6efdc7bf2a3325277cd79a60f0f2407f8ad59e87 - Kernel/Output/HTML/TicketZoom/Agent/Base.pm
+# $origin: otobo - ee6b642c4dc7f3c772bd25834561bdae4b22919a - Kernel/Output/HTML/TicketZoom/Agent/Base.pm
 # --
 # This program is free software: you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free Software
@@ -14,8 +14,6 @@
 # FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
-# --
-# $origin: otobo - fd4075c03057d5feaa2c75dfc1f66a8ded33e3aa - Kernel/Output/HTML/TicketZoom/Agent/Base.pm
 # --
 
 package Kernel::Output::HTML::TicketZoom::Agent::Base;
@@ -248,7 +246,7 @@ sub _ArticleSenderImage {
             if ( $Param{UserID} ) {
                 my %CurrentUserData = $Kernel::OM->Get('Kernel::System::User')->GetUserData( UserID => $Param{UserID} );
                 if ( $Email eq $CurrentUserData{UserEmail} ) {
-                    $DefaultIcon = $Kernel::OM->Get('Kernel::Config')->Get('Frontend::Gravatar::DefaultImage') | 'mp';
+                    $DefaultIcon = $Kernel::OM->Get('Kernel::Config')->Get('Frontend::Gravatar::DefaultImage') || 'mp';
                 }
             }
             $Kernel::OM->Get('Kernel::System::Encode')->EncodeOutput( \$Email );
@@ -302,7 +300,7 @@ sub _ArticleModuleMeta {
         next FILTER if !$Filter->{Meta}->{Name};
         next FILTER if !$Filter->{Meta}->{URL};
 
-        # iterage through regular expressions and create a hash with found matches
+        # iterate through regular expressions and create a hash with found matches
         my @Matches;
         for my $RegExp ( @{ $Filter->{RegExp} } ) {
 
